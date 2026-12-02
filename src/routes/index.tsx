@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Header, Hero, Video, Marquee, Problema, Margem, Programa, Fatores, Aprender, Sobre, ComoFunciona, ParaQuem, Cases, Faq, ChamadaFinal, Footer,
+  Header, Hero, Video, Marquee, Problema, Margem, Programa, Fatores, Ecossistema, Aprender, Sobre, ComoFunciona, ParaQuem, Cases, Faq, ChamadaFinal, Footer,
 } from "@/components/landing/Sections";
 
 const title = "VentturãFarm360 — Do faturamento ao lucro | Fagner Venttura";
@@ -32,6 +32,7 @@ function Index() {
       <Margem />
       <Programa />
       <Fatores />
+      <Ecossistema />
       <Aprender />
       <Sobre />
       <ComoFunciona />

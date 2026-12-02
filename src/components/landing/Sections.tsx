@@ -676,3 +676,43 @@ export function Footer() {
     </footer>
   );
 }
+
+/* ECOSSISTEMA VENTTURÃ */
+export function Ecossistema() {
+  const s = [
+    ["01", "VentturãFarm360", "GESTÃO E EXPANSÃO", "Metodologia de gestão estratégica, lucratividade, eficiência operacional e expansão empresarial.", ["Compras, estoques e precificação", "Eficiência operacional e lucratividade", "Estratégia de crescimento"]],
+    ["02", "Ventturã Finance", "INTELIGÊNCIA FINANCEIRA", "Sistema de inteligência financeira e viabilidade empresarial, contemplando diagnóstico financeiro, DRE gerencial, projeções de fluxo de caixa, indicadores de desempenho, análise de investimentos e painéis executivos.", ["DRE e fluxo de caixa de 60 meses", "Capital de giro e indicadores", "Análise de investimentos"]],
+    ["03", "Ventturã Tax", "INTELIGÊNCIA TRIBUTÁRIA", "Sistema de inteligência e planejamento tributário, contemplando simulações de regimes tributários, comparação de cenários e análise dos impactos da reforma tributária.", ["Comparação de regimes tributários", "Simulação de carga tributária", "Reforma tributária: IBS e CBS"]],
+  ] as const;
+  return (
+    <section className="grain relative overflow-hidden bg-ink-2 py-24 md:py-32">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-linear-to-r from-transparent via-gold/60 to-transparent" />
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal delay={80}><h2 className="headline max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Ecossistema Ventturã de <span className="serif-gold normal-case">Inteligência Empresarial.</span></h2></Reveal>
+        <Reveal className="mt-8 max-w-3xl text-[17px] leading-relaxed text-muted-ink"><p>Gestão estratégica, inteligência financeira e planejamento tributário em uma única metodologia.</p></Reveal>
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {s.map(([n, name, tag, desc, list], i) => (
+            <Reveal key={name} delay={i * 90} className="h-full">
+              <div className="group flex h-full flex-col rounded-2xl border border-gold/20 bg-ink p-8 transition duration-300 hover:-translate-y-1 hover:border-gold/60">
+                <div className="flex items-baseline justify-between">
+                  <span className="font-serif text-5xl italic text-gold">{n}</span>
+                  <span className="text-[11px] font-extrabold tracking-[0.16em] text-gold">{tag}</span>
+                </div>
+                <p className="mt-6 text-2xl font-extrabold tracking-tight">{name}</p>
+                <div className="mt-4 h-px w-12 bg-gold transition-all duration-300 group-hover:w-24" />
+                <p className="mt-5 text-[15px] leading-relaxed text-muted-ink">{desc}</p>
+                <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
+                  {list.map((l) => (<li key={l} className="flex gap-3 text-[15px] text-off-white/90"><Check className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={3} />{l}</li>))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-16 flex flex-col items-center gap-8 border-t border-white/10 pt-12 text-center">
+          <p className="max-w-3xl text-2xl font-semibold uppercase leading-snug tracking-tight md:text-3xl">Mais inteligência para decidir. <span className="serif-gold normal-case">Mais eficiência para crescer.</span></p>
+          <Cta>QUERO CONHECER O ECOSSISTEMA VENTTURÃ!</Cta>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
