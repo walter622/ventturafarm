@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Landing page
+- Lead form inserts directly from the browser into `lead_submissions` (anon insert-only RLS, no read grants) — keeps leads stored without a server function.
+- Landing sections live in `src/components/landing/`; copy is verbatim from the client's LP doc, so don't paraphrase it.
+- Scroll reveals use React state + IntersectionObserver (`Reveal`); the first screen (hero/form) must not be wrapped in it so it renders visible on load.
