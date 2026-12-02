@@ -36,3 +36,4 @@ use the editor.
 - Hero holds only headline + form; the sales video lives in its own `Video` section right after it (client asked to declutter the first screen).
 - No eyebrow/kicker labels above section titles and no emojis in copy (client request).
 - CTA buttons (`btn-gold`) stay on one line (nowrap + fluid font size) and pulse.
+- After a successful lead insert the form navigates to `/obrigado` (noindex thank-you page) — gives a dedicated URL for pixel/conversion tracking.

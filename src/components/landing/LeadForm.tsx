@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
@@ -23,6 +24,7 @@ const field =
   "w-full rounded-[7px] border border-white/15 bg-ink px-4 py-3.5 text-[15px] text-off-white placeholder:text-muted-ink/60 outline-hidden transition focus:border-gold";
 
 export function LeadForm() {
+  const navigate = useNavigate();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -42,7 +44,9 @@ export function LeadForm() {
     setErrors({});
     setStatus("sending");
     const { error } = await supabase.from("lead_submissions").insert(parsed.data);
-    setStatus(error ? "error" : "done");
+    if (error) { setStatus("error"); return; }
+    setStatus("done");
+    navigate({ to: "/obrigado" });
   }
 
   if (status === "done") {

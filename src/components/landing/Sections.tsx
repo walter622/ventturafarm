@@ -137,7 +137,7 @@ export function Problema() {
             <p>Você construiu seu supermercado, investiu em estrutura, formou sua equipe, negociou com fornecedores e conquistou clientes.</p>
             <p>Todos os dias, mercadorias entram e saem, o caixa registra vendas e as prateleiras precisam estar abastecidas.</p>
             <p>Mas, apesar de toda essa movimentação, existe uma pergunta fundamental:</p>
-            <img src={bege.url} alt="Fagner Venttura analisando números" loading="lazy" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover object-[center_32%]" style={photo} />
+            <img src={bege.url} alt="Fagner Venttura analisando números" loading="lazy" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover object-[center_12%]" style={photo} />
           </Reveal>
           <Reveal delay={100}>
             <blockquote className="rounded-xl bg-paper-2 p-8 font-serif text-2xl italic leading-snug text-text-dark md:text-3xl">
