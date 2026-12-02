@@ -40,6 +40,11 @@ export function Hero() {
   return (
     <section className="grain relative overflow-hidden bg-ink pt-28 pb-20 md:pt-36 md:pb-28">
       <div aria-hidden className="pointer-events-none absolute -top-40 right-0 size-[700px] rounded-full bg-gold/10 blur-[140px]" />
+      <div aria-hidden className="hero-fx pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="grid-lines" />
+        <div className="orb -left-20 top-40 size-72 bg-gold/20" />
+        <div className="orb right-[-60px] top-[55%] size-64 bg-gold/15" style={{ animationDelay: "-7s" }} />
+      </div>
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
         <div>
           <div>
@@ -132,7 +137,7 @@ export function Problema() {
             <p>Você construiu seu supermercado, investiu em estrutura, formou sua equipe, negociou com fornecedores e conquistou clientes.</p>
             <p>Todos os dias, mercadorias entram e saem, o caixa registra vendas e as prateleiras precisam estar abastecidas.</p>
             <p>Mas, apesar de toda essa movimentação, existe uma pergunta fundamental:</p>
-            <img src={bege.url} alt="Fagner Venttura analisando números" loading="lazy" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover object-top" style={photo} />
+            <img src={bege.url} alt="Fagner Venttura analisando números" loading="lazy" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover object-[center_32%]" style={photo} />
           </Reveal>
           <Reveal delay={100}>
             <blockquote className="rounded-xl bg-paper-2 p-8 font-serif text-2xl italic leading-snug text-text-dark md:text-3xl">

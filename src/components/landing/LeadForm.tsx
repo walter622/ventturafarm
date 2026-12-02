@@ -81,14 +81,10 @@ export function LeadForm() {
       </div>
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">Qual é o faturamento mensal atual da sua empresa?</legend>
-        <div className="grid gap-2">
-          {FATURAMENTO.map((f) => (
-            <label key={f} className="flex cursor-pointer items-center gap-3 rounded-[7px] border border-white/10 bg-ink px-4 py-3 text-sm text-muted-ink transition has-checked:border-gold has-checked:text-off-white">
-              <input type="radio" name="faturamento" value={f} className="accent-gold" />
-              {f}
-            </label>
-          ))}
-        </div>
+        <select id="faturamento" name="faturamento" defaultValue="" aria-label="Faturamento mensal" className={`${field} cursor-pointer appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C9A24D' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")] bg-[position:right_1rem_center] bg-no-repeat pr-10`}>
+          <option value="" disabled>Selecione uma opção</option>
+          {FATURAMENTO.map((f) => <option key={f} value={f} className="bg-ink">{f}</option>)}
+        </select>
         {err("faturamento")}
       </fieldset>
       <button type="submit" disabled={status === "sending"} className="btn-gold w-full">

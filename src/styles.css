@@ -202,6 +202,8 @@ body { font-family: var(--font-sans); background: var(--ink); color: var(--off-w
 @utility serif-gold { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: -0.02em; }
 
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 70%, transparent); transform: scale(1); } 50% { transform: scale(1.04); } 100% { box-shadow: 0 0 0 22px transparent; transform: scale(1); } }
+@keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-40px) scale(1.15); } }
+@keyframes grid-pan { to { background-position: 0 48px; } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes wave { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.8); opacity: 0; } }
@@ -209,7 +211,8 @@ body { font-family: var(--font-sans); background: var(--ink); color: var(--off-w
 @utility btn-gold {
   position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
   background: var(--gold); color: var(--ink); font-weight: 900; text-transform: uppercase; letter-spacing: 0;
-  font-size: clamp(8px, 2.2vw, 14px); white-space: nowrap; max-width: 100%; border-radius: 7px; padding: 16px clamp(8px, 3vw, 28px); text-align: center;
+  font-size: 15px; line-height: 1.25; white-space: normal; text-wrap: balance; max-width: 100%; border-radius: 9px; padding: 18px 22px; text-align: center;
+  @media (width >= 40rem) { white-space: nowrap; font-size: 16px; padding: 20px 34px; }
   animation: pulse-ring 1.5s infinite; transition: transform .25s cubic-bezier(.2,.75,.2,1), background .25s;
   &:hover { animation: none; transform: translateY(-2px); background: var(--gold-light); }
   &:hover svg { transform: translateX(4px); }
@@ -227,6 +230,11 @@ body { font-family: var(--font-sans); background: var(--ink); color: var(--off-w
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn-gold, .animate-spin-slow, .animate-marquee, .animate-wave { animation: none !important; }
+  .btn-gold, .hero-fx *, .animate-spin-slow, .animate-marquee, .animate-wave { animation: none !important; }
   .reveal { transition: opacity .3s; transform: none; }
 }
+
+.hero-fx .orb { position: absolute; border-radius: 9999px; filter: blur(70px); animation: drift 14s ease-in-out infinite; }
+.hero-fx .grid-lines { position: absolute; inset: 0; opacity: .6;
+  background-image: linear-gradient(color-mix(in oklab, var(--gold) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--gold) 14%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%); animation: grid-pan 6s linear infinite; }
