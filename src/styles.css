@@ -201,19 +201,21 @@ body { font-family: var(--font-sans); background: var(--ink); color: var(--off-w
 @utility headline { font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; }
 @utility serif-gold { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: -0.02em; }
 
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 70%, transparent); transform: scale(1); } 50% { transform: scale(1.04); } 100% { box-shadow: 0 0 0 22px transparent; transform: scale(1); } }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes wave { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.8); opacity: 0; } }
 
 @utility btn-gold {
   position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-  background: var(--gold); color: var(--ink); font-weight: 900; text-transform: uppercase; letter-spacing: .035em;
-  font-size: 13px; border-radius: 7px; padding: 16px 24px; text-align: center;
-  animation: pulse-ring 2.4s infinite; transition: transform .25s cubic-bezier(.2,.75,.2,1), background .25s;
+  background: var(--gold); color: var(--ink); font-weight: 900; text-transform: uppercase; letter-spacing: 0;
+  font-size: clamp(8px, 2.2vw, 14px); white-space: nowrap; max-width: 100%; border-radius: 7px; padding: 16px clamp(8px, 3vw, 28px); text-align: center;
+  animation: pulse-ring 1.5s infinite; transition: transform .25s cubic-bezier(.2,.75,.2,1), background .25s;
   &:hover { animation: none; transform: translateY(-2px); background: var(--gold-light); }
   &:hover svg { transform: translateX(4px); }
   & svg { transition: transform .25s; flex-shrink: 0; }
+  @media (width < 40rem) { & svg { display: none; } }
+  @media (width >= 40rem) { letter-spacing: .035em; }
 }
 @utility reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.75,.2,1), transform .9s cubic-bezier(.2,.75,.2,1); &.in { opacity: 1; transform: none; } }
 @utility animate-spin-slow { animation: spin-slow 60s linear infinite; }

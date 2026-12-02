@@ -93,7 +93,7 @@ export function LeadForm() {
       </fieldset>
       <button type="submit" disabled={status === "sending"} className="btn-gold w-full">
         {status === "sending" ? <Loader2 className="size-4 animate-spin" /> : null}
-        <span>👉 QUERO MINHA ANÁLISE ESTRATÉGICA!</span>
+        <span>QUERO MINHA ANÁLISE ESTRATÉGICA!</span>
         <ArrowRight className="size-4" strokeWidth={2.5} />
       </button>
       {status === "error" && <p className="text-sm text-gold-light">Não foi possível enviar agora. Tente novamente em instantes.</p>}

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { Play, X, Check, Plus, Minus } from "lucide-react";
+import { Play, X, Check, Plus, Minus, Wallet, ShoppingCart, TrendingUp, Settings } from "lucide-react";
 import logo from "@/assets/logo-fundo-escuro.svg";
 import retrato from "@/assets/fagner-retrato.jpg.asset.json";
 import escritorio from "@/assets/fagner-escritorio.jpg.asset.json";
 import terno from "@/assets/fagner-terno-cinza.jpg.asset.json";
-import { Reveal, Cta, Eyebrow } from "./ui";
+import { Reveal, Cta } from "./ui";
+import azul from "@/assets/fagner-terno-azul-escritorio.jpg.asset.json";
+import bege from "@/assets/fagner-blazer-bege.jpg.asset.json";
 import { LeadForm } from "./LeadForm";
 
 const photo = { filter: "contrast(1.05) saturate(.92)" } as const;
@@ -38,11 +40,10 @@ export function Hero() {
   return (
     <section className="grain relative overflow-hidden bg-ink pt-28 pb-20 md:pt-36 md:pb-28">
       <div aria-hidden className="pointer-events-none absolute -top-40 right-0 size-[700px] rounded-full bg-gold/10 blur-[140px]" />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
         <div>
-          <div><Eyebrow>VENTTURÃFARM360 — DO FATURAMENTO AO LUCRO</Eyebrow></div>
           <div>
-            <h1 className="headline mt-6 text-[clamp(2rem,4.6vw,4rem)] uppercase">
+            <h1 className="headline text-[clamp(2rem,4.6vw,4rem)] uppercase">
               Como transformar a gestão do seu supermercado em até 90 dias e{" "}
               <span className="serif-gold normal-case">descobrir oportunidades para aumentar sua lucratividade!</span>
             </h1>
@@ -54,19 +55,6 @@ export function Hero() {
             <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted-ink">
               Entre para o VentturãFarm360 e descubra como melhorar a gestão financeira, controlar margens e planejar o crescimento do seu supermercado com 6 meses de acompanhamento, 24 encontros ao vivo e orientação direta de Fagner Venttura, contador com mais de 20 anos de experiência.
             </p>
-          </div>
-          <div className="mt-10">
-            <div className="relative mx-auto aspect-[9/14] w-full max-w-[340px] overflow-hidden rounded-xl border border-white/10 bg-ink-3 lg:mx-0">
-              <img src={retrato.url} alt="Fagner Venttura" fetchPriority="high" className="size-full object-cover object-top" style={photo} />
-              <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-transparent" />
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="relative grid size-20 place-items-center rounded-full bg-gold text-ink">
-                  <span className="animate-wave absolute inset-0 rounded-full border border-gold" />
-                  <Play className="ml-1 size-8 fill-current" />
-                </span>
-              </div>
-              <p className="absolute inset-x-0 bottom-5 text-center text-xs font-bold uppercase tracking-[0.16em] text-gold">Vídeo em breve</p>
-            </div>
           </div>
         </div>
         <div>
@@ -80,6 +68,30 @@ export function Hero() {
             <LeadForm />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* VÍDEO */
+export function Video() {
+  return (
+    <section className="bg-ink-2 py-20 md:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-5 text-center md:px-8">
+        <Reveal className="w-full">
+          <div className="relative mx-auto aspect-[9/16] w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/10 bg-ink-3">
+            <img src={azul.url} alt="Fagner Venttura" loading="lazy" className="size-full object-cover object-top" style={photo} />
+            <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-transparent" />
+            <div className="absolute inset-0 grid place-items-center">
+              <span className="relative grid size-20 place-items-center rounded-full bg-gold text-ink">
+                <span className="animate-wave absolute inset-0 rounded-full border border-gold" />
+                <Play className="ml-1 size-8 fill-current" />
+              </span>
+            </div>
+            <p className="absolute inset-x-0 bottom-5 text-xs font-bold uppercase tracking-[0.16em] text-gold">Vídeo em breve</p>
+          </div>
+        </Reveal>
+        <Reveal className="mt-10"><Cta>QUERO MINHA ANÁLISE ESTRATÉGICA!</Cta></Reveal>
       </div>
     </section>
   );
@@ -110,9 +122,8 @@ export function Problema() {
   return (
     <section className="bg-paper py-24 text-text-dark md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow light>Seu supermercado fatura muito, mas quanto realmente sobra?</Eyebrow></Reveal>
         <Reveal delay={80}>
-          <h2 className="headline mt-6 max-w-4xl text-[clamp(2rem,5vw,4.2rem)] uppercase">
+          <h2 className="headline max-w-4xl text-[clamp(2rem,5vw,4.2rem)] uppercase">
             Faturar alto não significa <span className="serif-gold normal-case !text-gold-dark">ter um negócio lucrativo.</span>
           </h2>
         </Reveal>
@@ -121,6 +132,7 @@ export function Problema() {
             <p>Você construiu seu supermercado, investiu em estrutura, formou sua equipe, negociou com fornecedores e conquistou clientes.</p>
             <p>Todos os dias, mercadorias entram e saem, o caixa registra vendas e as prateleiras precisam estar abastecidas.</p>
             <p>Mas, apesar de toda essa movimentação, existe uma pergunta fundamental:</p>
+            <img src={bege.url} alt="Fagner Venttura analisando números" loading="lazy" className="mt-8 aspect-[4/3] w-full rounded-xl object-cover object-top" style={photo} />
           </Reveal>
           <Reveal delay={100}>
             <blockquote className="rounded-xl bg-paper-2 p-8 font-serif text-2xl italic leading-snug text-text-dark md:text-3xl">
@@ -146,9 +158,9 @@ export function Problema() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-20 grid gap-8 rounded-2xl bg-ink p-8 text-off-white md:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
+        <Reveal className="mt-20 grid gap-8 rounded-2xl bg-ink p-4 text-off-white sm:p-8 md:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="eyebrow">Agora, pense:</p>
+            <p className="text-lg font-bold text-gold">Agora, pense:</p>
             <p className="mt-4 max-w-3xl text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
               Quanto seu supermercado poderia melhorar seus resultados se você tivesse mais controle sobre compras, estoque, despesas e margens?
             </p>
@@ -167,9 +179,8 @@ export function Margem() {
   return (
     <section className="grain bg-ink py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow>O que representa melhorar a margem de lucro do seu supermercado?</Eyebrow></Reveal>
         <Reveal delay={80}>
-          <h2 className="headline mt-6 max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">
+          <h2 className="headline max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">
             Imagine o que representaria melhorar sua margem líquida <span className="serif-gold normal-case">em apenas 1 ponto percentual.</span>
           </h2>
         </Reveal>
@@ -238,9 +249,8 @@ export function Programa() {
   return (
     <section className="bg-paper py-24 text-text-dark md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow light>Conheça o VentturãFarm360</Eyebrow></Reveal>
         <Reveal delay={80}>
-          <h2 className="headline mt-6 max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">
+          <h2 className="headline max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">
             Um programa empresarial para quem deseja <span className="serif-gold normal-case !text-gold-dark">transformar faturamento em lucro.</span>
           </h2>
         </Reveal>
@@ -261,7 +271,8 @@ export function Programa() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-16 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <Reveal className="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <img src={escritorio.url} alt="Fagner Venttura em seu escritório" loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" style={photo} />
           <div>
             <h3 className="headline text-3xl uppercase md:text-4xl">Não é apenas mais um <span className="serif-gold normal-case !text-gold-dark">curso sobre gestão empresarial.</span></h3>
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-muted-paper">
@@ -270,8 +281,8 @@ export function Programa() {
               <p>Você já conhece o funcionamento do seu supermercado.</p>
               <p className="font-semibold text-text-dark">Agora é hora de aprofundar sua visão financeira sobre o negócio que construiu.</p>
             </div>
+            <div className="mt-8"><Cta>QUERO CONHECER O VENTTURÃFARM360!</Cta></div>
           </div>
-          <div className="lg:justify-self-end"><Cta>QUERO CONHECER O VENTTURÃFARM360!</Cta></div>
         </Reveal>
       </div>
     </section>
@@ -291,8 +302,7 @@ export function Fatores() {
   return (
     <section className="grain bg-ink py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow>O que pode estar impedindo seu supermercado de lucrar mais?</Eyebrow></Reveal>
-        <Reveal delay={80}><h2 className="headline mt-6 max-w-4xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Nem sempre o problema é <span className="serif-gold normal-case">a falta de vendas.</span></h2></Reveal>
+        <Reveal delay={80}><h2 className="headline max-w-4xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Nem sempre o problema é <span className="serif-gold normal-case">a falta de vendas.</span></h2></Reveal>
         <Reveal className="mt-8 max-w-3xl space-y-4 text-[17px] leading-relaxed text-muted-ink">
           <p>Muitos empresários acreditam que o caminho para melhorar os resultados é simplesmente vender mais.</p>
           <p>Mas a lucratividade de um supermercado depende de diferentes fatores trabalhando juntos.</p>
@@ -309,7 +319,7 @@ export function Fatores() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-16 flex flex-col items-start gap-8 border-t border-white/10 pt-12 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal className="mt-16 flex flex-col items-start gap-8 border-t border-white/10 pt-12 ">
           <p className="max-w-3xl text-2xl font-semibold uppercase leading-snug tracking-tight md:text-3xl">
             A lucratividade começa quando você passa a administrar seu supermercado com <span className="serif-gold normal-case">mais inteligência financeira.</span>
           </p>
@@ -323,22 +333,21 @@ export function Fatores() {
 /* BLOCO 6 */
 export function Aprender() {
   const g = [
-    ["💰", "GESTÃO FINANCEIRA E LUCRATIVIDADE", ["Compreender custos, despesas e indicadores financeiros.", "Organizar a DRE gerencial e o fluxo de caixa.", "Melhorar o controle das margens.", "Desenvolver estratégias de precificação.", "Acompanhar capital de giro e ponto de equilíbrio."]],
-    ["🛒", "COMPRAS E GESTÃO DE ESTOQUE", ["Desenvolver estratégias de compras.", "Melhorar processos de negociação com fornecedores.", "Compreender a Curva ABC.", "Acompanhar giro de estoque e rupturas.", "Identificar oportunidades de redução de perdas e desperdícios."]],
-    ["📈", "ESTRATÉGIA E EXPANSÃO EMPRESARIAL", ["Desenvolver planejamento estratégico.", "Estabelecer metas e indicadores.", "Identificar oportunidades de novas receitas.", "Avaliar investimentos e cenários financeiros.", "Conhecer modelos de integração entre supermercados e farmácias."]],
-    ["⚙️", "IMPLEMENTAÇÃO E ACOMPANHAMENTO", ["Organizar processos administrativos e operacionais.", "Desenvolver planos de ação.", "Definir prioridades e responsabilidades.", "Acompanhar indicadores e metas.", "Avaliar resultados e implementar ajustes."]],
+    [Wallet, "GESTÃO FINANCEIRA E LUCRATIVIDADE", ["Compreender custos, despesas e indicadores financeiros.", "Organizar a DRE gerencial e o fluxo de caixa.", "Melhorar o controle das margens.", "Desenvolver estratégias de precificação.", "Acompanhar capital de giro e ponto de equilíbrio."]],
+    [ShoppingCart, "COMPRAS E GESTÃO DE ESTOQUE", ["Desenvolver estratégias de compras.", "Melhorar processos de negociação com fornecedores.", "Compreender a Curva ABC.", "Acompanhar giro de estoque e rupturas.", "Identificar oportunidades de redução de perdas e desperdícios."]],
+    [TrendingUp, "ESTRATÉGIA E EXPANSÃO EMPRESARIAL", ["Desenvolver planejamento estratégico.", "Estabelecer metas e indicadores.", "Identificar oportunidades de novas receitas.", "Avaliar investimentos e cenários financeiros.", "Conhecer modelos de integração entre supermercados e farmácias."]],
+    [Settings, "IMPLEMENTAÇÃO E ACOMPANHAMENTO", ["Organizar processos administrativos e operacionais.", "Desenvolver planos de ação.", "Definir prioridades e responsabilidades.", "Acompanhar indicadores e metas.", "Avaliar resultados e implementar ajustes."]],
   ] as const;
   return (
     <section className="bg-paper py-24 text-text-dark md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow light>O que você vai aprender no VentturãFarm360?</Eyebrow></Reveal>
-        <Reveal delay={80}><h2 className="headline mt-6 max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Conhecimentos para desenvolver um supermercado <span className="serif-gold normal-case !text-gold-dark">mais organizado, eficiente e lucrativo.</span></h2></Reveal>
+        <Reveal delay={80}><h2 className="headline max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Conhecimentos para desenvolver um supermercado <span className="serif-gold normal-case !text-gold-dark">mais organizado, eficiente e lucrativo.</span></h2></Reveal>
         <Reveal className="mt-8 max-w-3xl text-[17px] leading-relaxed text-muted-paper"><p>Durante o acompanhamento, você terá orientação sobre áreas fundamentais para a gestão e o desenvolvimento empresarial.</p></Reveal>
         <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {g.map(([icon, t, list], i) => (
+          {g.map(([Icon, t, list], i) => (
             <Reveal key={t} delay={i * 80} className="h-full">
               <div className="h-full rounded-xl border border-text-dark/10 bg-off-white p-8">
-                <p className="flex items-center gap-3 text-lg font-extrabold tracking-tight"><span aria-hidden>{icon}</span>{t}</p>
+                <p className="flex items-center gap-3 text-lg font-extrabold tracking-tight"><Icon className="size-5 shrink-0 text-gold-dark" />{t}</p>
                 <ul className="mt-6 space-y-3">
                   {list.map((l) => (<li key={l} className="flex gap-3 text-[15px] leading-relaxed text-muted-paper"><Check className="mt-0.5 size-4 shrink-0 text-gold-dark" strokeWidth={3} />{l}</li>))}
                 </ul>
@@ -346,7 +355,7 @@ export function Aprender() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-16 grid gap-8 rounded-2xl bg-ink p-8 text-off-white md:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
+        <Reveal className="mt-16 grid gap-8 rounded-2xl bg-ink p-4 text-off-white sm:p-8 md:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h3 className="headline text-3xl uppercase md:text-4xl">Não basta saber <span className="serif-gold normal-case">o que precisa melhorar.</span></h3>
             <p className="mt-5 text-muted-ink">É preciso transformar conhecimento em ações e acompanhar a evolução dessas decisões.</p>
@@ -377,14 +386,9 @@ export function Sobre() {
               <p className="mt-1 text-xs text-muted-ink">Gestão Empresarial | Inteligência Financeira | Mercado Farmacêutico</p>
             </div>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            <img src={escritorio.url} alt="Fagner Venttura em seu escritório" loading="lazy" className="aspect-[4/5] w-full rounded object-cover" style={photo} />
-            <img src={terno.url} alt="Fagner Venttura" loading="lazy" className="aspect-[4/5] w-full rounded object-cover object-top" style={photo} />
-          </div>
         </Reveal>
         <div>
-          <Reveal><Eyebrow>Conheça Fagner Venttura</Eyebrow></Reveal>
-          <Reveal delay={80}><h2 className="headline mt-6 text-[clamp(1.9rem,4vw,3.4rem)] uppercase">Mais de 20 anos de experiência contábil e uma visão empresarial <span className="serif-gold normal-case">sobre lucratividade e expansão.</span></h2></Reveal>
+          <Reveal delay={80}><h2 className="headline text-[clamp(1.9rem,4vw,3.4rem)] uppercase">Mais de 20 anos de experiência contábil e uma visão empresarial <span className="serif-gold normal-case">sobre lucratividade e expansão.</span></h2></Reveal>
           <Reveal className="mt-8 space-y-4 text-[17px] leading-relaxed text-muted-ink">
             <p className="text-off-white">Fagner Venttura é contador, empresário e idealizador do VentturãFarm360.</p>
             <p>Com mais de 20 anos de experiência na área contábil e aproximadamente sete anos de atuação empresarial na distribuição de medicamentos, reúne conhecimentos relacionados à gestão financeira, planejamento empresarial e análise de oportunidades de negócios.</p>
@@ -426,8 +430,7 @@ export function ComoFunciona() {
   return (
     <section className="bg-paper py-24 text-text-dark md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow light>6 meses de acompanhamento e 24 encontros ao vivo</Eyebrow></Reveal>
-        <Reveal delay={80}><h2 className="headline mt-6 max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Um programa desenvolvido para acompanhar <span className="serif-gold normal-case !text-gold-dark">a evolução do seu negócio.</span></h2></Reveal>
+        <Reveal delay={80}><h2 className="headline max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">Um programa desenvolvido para acompanhar <span className="serif-gold normal-case !text-gold-dark">a evolução do seu negócio.</span></h2></Reveal>
         <Reveal className="mt-8 max-w-3xl space-y-4 text-[17px] leading-relaxed text-muted-paper">
           <p>O VentturãFarm360 não foi estruturado como um curso que você compra, assiste e precisa descobrir sozinho como aplicar.</p>
           <p>A proposta é oferecer acompanhamento contínuo, com encontros ao vivo, diagnóstico personalizado e ferramentas que apoiem a implementação das estratégias.</p>
@@ -458,7 +461,7 @@ export function ComoFunciona() {
         <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {acesso.map((a) => (<li key={a} className="flex gap-3 text-[15px] leading-relaxed text-text-dark/85"><Check className="mt-0.5 size-4 shrink-0 text-gold-dark" strokeWidth={3} />{a}</li>))}
         </ul>
-        <Reveal className="mt-16 grid gap-8 rounded-2xl bg-ink p-8 text-off-white md:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
+        <Reveal className="mt-16 grid gap-8 rounded-2xl bg-ink p-4 text-off-white sm:p-8 md:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <h3 className="headline text-2xl uppercase md:text-3xl">Acompanhamento para quem deseja <span className="serif-gold normal-case">colocar a gestão em prática.</span></h3>
             <p className="mt-4 text-muted-ink">O objetivo é ajudar você a identificar prioridades, desenvolver melhorias e acompanhar os indicadores da empresa durante os seis meses.</p>
@@ -477,8 +480,7 @@ export function ParaQuem() {
   return (
     <section className="grain bg-ink py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow>Para quem é o VentturãFarm360?</Eyebrow></Reveal>
-        <Reveal delay={80}><h2 className="headline mt-6 max-w-6xl text-[clamp(1.8rem,4vw,3.4rem)] uppercase">O VentturãFarm360 foi criado principalmente para proprietários de supermercados que desejam melhorar sua lucratividade e <span className="serif-gold normal-case">desenvolver uma gestão mais profissional.</span></h2></Reveal>
+        <Reveal delay={80}><h2 className="headline max-w-6xl text-[clamp(1.8rem,4vw,3.4rem)] uppercase">O VentturãFarm360 foi criado principalmente para proprietários de supermercados que desejam melhorar sua lucratividade e <span className="serif-gold normal-case">desenvolver uma gestão mais profissional.</span></h2></Reveal>
         <Reveal className="mt-8 max-w-3xl text-[17px] leading-relaxed text-muted-ink"><p>Se você já possui um supermercado, conquistou clientes e deseja desenvolver uma empresa mais organizada e rentável, o VentturãFarm360 pode fazer sentido para seu momento.</p></Reveal>
         <div className="mt-14 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="h-full">
@@ -515,7 +517,7 @@ export function ParaQuem() {
             </div>
           </div></Reveal>
         </div>
-        <Reveal className="mt-16 flex flex-col items-start gap-8 border-t border-white/10 pt-12 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal className="mt-16 flex flex-col items-start gap-8 border-t border-white/10 pt-12 ">
           <p className="max-w-3xl text-2xl font-semibold uppercase leading-snug tracking-tight md:text-3xl">O VentturãFarm360 é para quem quer administrar seu negócio com <span className="serif-gold normal-case">mais inteligência financeira.</span></p>
           <Cta>QUERO AVALIAR MEU PERFIL PARA O VENTTURÃFARM360!</Cta>
         </Reveal>
@@ -530,8 +532,7 @@ export function Cases() {
   return (
     <section className="bg-paper py-24 text-text-dark md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal><Eyebrow light>Experiências reais e resultados</Eyebrow></Reveal>
-        <Reveal delay={80}><h2 className="headline mt-6 max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">O conhecimento empresarial ganha ainda mais valor <span className="serif-gold normal-case !text-gold-dark">quando é aplicado na prática.</span></h2></Reveal>
+        <Reveal delay={80}><h2 className="headline max-w-5xl text-[clamp(2rem,5vw,4.2rem)] uppercase">O conhecimento empresarial ganha ainda mais valor <span className="serif-gold normal-case !text-gold-dark">quando é aplicado na prática.</span></h2></Reveal>
         <Reveal className="mt-8 max-w-3xl space-y-4 text-[17px] leading-relaxed text-muted-paper">
           <p>O VentturãFarm360 nasce da experiência contábil e empresarial de Fagner Venttura.</p>
           <p>Sua trajetória reúne conhecimentos relacionados à gestão financeira, planejamento de negócios e mercado farmacêutico.</p>
@@ -577,8 +578,7 @@ export function Faq() {
     <section className="grain bg-ink py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.6fr]">
         <div>
-          <Reveal><Eyebrow>Perguntas frequentes</Eyebrow></Reveal>
-          <Reveal delay={80}><h2 className="headline mt-6 text-[clamp(2rem,4.5vw,3.6rem)] uppercase">Perguntas <span className="serif-gold normal-case">frequentes</span></h2></Reveal>
+          <Reveal delay={80}><h2 className="headline text-[clamp(2rem,4.5vw,3.6rem)] uppercase">Perguntas <span className="serif-gold normal-case">frequentes</span></h2></Reveal>
         </div>
         <div className="divide-y divide-white/10 border-y border-white/10">
           {FAQ.map(([q, a], i) => {

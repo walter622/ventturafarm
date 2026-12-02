@@ -33,3 +33,6 @@ use the editor.
 - Lead form inserts directly from the browser into `lead_submissions` (anon insert-only RLS, no read grants) — keeps leads stored without a server function.
 - Landing sections live in `src/components/landing/`; copy is verbatim from the client's LP doc, so don't paraphrase it.
 - Scroll reveals use React state + IntersectionObserver (`Reveal`); the first screen (hero/form) must not be wrapped in it so it renders visible on load.
+- Hero holds only headline + form; the sales video lives in its own `Video` section right after it (client asked to declutter the first screen).
+- No eyebrow/kicker labels above section titles and no emojis in copy (client request).
+- CTA buttons (`btn-gold`) stay on one line (nowrap + fluid font size) and pulse.
