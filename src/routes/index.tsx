@@ -29,10 +29,10 @@ function Index() {
       <Video />
       <Marquee />
       <Problema />
+      <Ecossistema />
       <Margem />
       <Programa />
       <Fatores />
-      <Ecossistema />
       <Aprender />
       <Sobre />
       <ComoFunciona />
